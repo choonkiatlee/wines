@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Install Wine Assistant · Wines</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #292821; background: #f8f7f4; --red: #7d454b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 720px; margin: auto; padding: 44px 24px 56px; }
+    a { color: #65353c; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #c68b8d; outline-offset: 4px; }
+    .back { font-size: .85rem; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.25rem, 6vw, 3.35rem); line-height: 1.12; margin: 24px 0 14px; }
+    h2 { font-size: 1.55rem; margin: 0 0 12px; }
+    h3 { font-size: .96rem; margin: 20px 0 8px; }
+    p, li { line-height: 1.65; }
+    .intro, .note { color: #716e68; }
+    .note { font-size: .86rem; }
+    section { margin-top: 22px; padding: 22px; border: 1px solid #e5e3dd; border-radius: 15px; background: white; }
+    ol { margin: 10px 0; padding-left: 1.4rem; }
+    li + li { margin-top: 7px; }
+    code { font-size: .88em; background: #f3f1ed; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+    .download { display: inline-block; color: white; background: var(--red); padding: 10px 16px; border-radius: 8px; font-weight: 650; text-decoration: none; font-size: .9rem; }
+    .download:hover { background: #65353c; }
+    @media (max-width: 520px) { main { padding: 28px 16px 38px; } section { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Back to wine comparison</a>
+    <h1>Install Wine Assistant</h1>
+    <p class="intro">Turn wine menus and bottle photos into a wine comparison link in ChatGPT. Choose the installation method your account supports.</p>
+    <section aria-labelledby="zip-heading">
+      <h2 id="zip-heading">Install from ZIP</h2>
+      <p>For personal ChatGPT accounts with plugin upload available.</p>
+      <a class="download" href="https://github.com/choonkiatlee/wines/releases/latest/download/wine-assistant.zip">Download latest plugin ZIP</a>
+      <ol>
+        <li>Open <a href="https://chatgpt.com/">ChatGPT on the web</a> and sign in.</li>
+        <li>Open <strong>Plugins → Add ZIP file</strong> (if available).</li>
+        <li>Choose the downloaded <code>wine-assistant.zip</code> and install Wine Assistant.</li>
+      </ol>
+      <p class="note">ZIP copies do not update automatically. To update yours, download the latest ZIP and use the plugin's update or import option when available.</p>
+    </section>
+    <section aria-labelledby="marketplace-heading">
+      <h2 id="marketplace-heading">Install from GitHub marketplace</h2>
+      <p>For supported marketplace clients and managed ChatGPT workspaces.</p>
+      <h3>ChatGPT marketplace import (where available)</h3>
+      <ol>
+        <li>Look for <strong>Import marketplace</strong> in Plugins. Managed workspace admins can find it under Admin Console → Plugins → Add.</li>
+        <li>Set the source to <a href="https://github.com/choonkiatlee/wines"><code>https://github.com/choonkiatlee/wines</code></a>. Leave Path empty and use the default branch (<code>master</code>).</li>
+        <li>Authorize GitHub if requested. In a managed workspace, the admin configures access to the imported plugin.</li>
+        <li>Find <strong>Wine Assistant</strong> in the <strong>Wine Tools</strong> marketplace and install it.</li>
+      </ol>
+      <p class="note">Managed workspaces can sync changes daily or on demand. If you do not have marketplace import on a personal account, use the ZIP method above.</p>
+      <h3>Codex / desktop</h3>
+      <ol>
+        <li>Run <code>codex plugin marketplace add choonkiatlee/wines</code> in the Codex CLI.</li>
+        <li>Open the Plugins Directory, choose <strong>Wine Tools</strong>, and install <strong>Wine Assistant</strong>.</li>
+      </ol>
+      <p class="note">See <a href="https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github">OpenAI's marketplace guide</a> for supported accounts and sync details.</p>
+    </section>
+    <section aria-labelledby="using-heading">
+      <h2 id="using-heading">Use Wine Assistant</h2>
+      <ol>
+        <li>Start a chat and select Wine Assistant from your plugins.</li>
+        <li>Attach a wine menu or bottle photograph, then ask for a wine comparison link.</li>
+        <li>Open the generated link to compare the wines on this website.</li>
+      </ol>
+      <p class="note">Link generation requires a ChatGPT session with code execution available. Otherwise Wine Assistant can return extracted wine JSON for the website's input editor.</p>
+    </section>
+  </main>
+</body>
+</html>
