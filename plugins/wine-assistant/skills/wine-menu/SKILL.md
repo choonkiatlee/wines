@@ -5,7 +5,7 @@ name: wine-menu
 
 # Wine Menu and Bottle Labels — extraction + replaceable destination
 
-Help the user turn restaurant wine menus **or single/multiple bottle label photographs** into a validated link for their existing wine-comparison website. Use the host ChatGPT model's native image/PDF/text understanding. **Do not call Vivino or run another LLM to extract the menu.**
+Help the user turn restaurant wine menus **or single/multiple bottle label photographs** into a shareable link for their existing wine-comparison website. Use the host ChatGPT model's native image/PDF/text understanding. **Do not call Vivino or run another LLM to extract the menu.**
 
 ## Stage 1 — Extract exactly once, independent of output
 
@@ -21,21 +21,33 @@ Detect input context before extraction: wine list/menu, **single bottle**, or **
 
 Default V1: **Deeplink destination**. If the user explicitly requests extraction only, show the canonical records instead and do not generate a URL. A future direct enrichment API may be another destination, but is *not yet implemented here* and must not be simulated.
 
-For the Pages destination, run the bundled deterministic standard-library Python helper [`scripts/deeplink.py`](scripts/deeplink.py) **if the chat runtime provides Python or a file/script execution tool**:
+**Generate the plain Pages link directly by default. No code execution, Python script, browser visit, network call, or separate validation step is required.** Serialize the canonical array as compact JSON and URL-encode that JSON as a single fragment parameter:
 
-```bash
-python3 skills/wine-menu/scripts/deeplink.py < /path/to/canonical-wines.json
+```text
+https://choonkiatlee.github.io/wines/#wines=<percent-encoded JSON>&autorun=true
 ```
 
-The input is precisely the canonical array serialized as UTF-8 JSON. The helper validates the Pages contract, compresses if shorter, checks the URL budget and prints `{"url":"https://...", "compressed":true|false, "count":N}`. By default it adds `autorun=true`; only use `--no-autorun` if the user asks to review inputs before enrichment. Do not add sort/filter URL parameters. If executing in a workspace with a different skill root, locate this package's `scripts/deeplink.py` via the installed plugin resource; do not assume the example path is the current working directory. If necessary, load the bundled script contents into an available Python environment without editing them.
+Encode UTF-8 bytes and preserve the entire JSON array. Percent-encode reserved characters inside the payload, including spaces, quotes, brackets, braces, ampersands, literal plus signs, percent signs, hashes, and Markdown-sensitive parentheses. Leave the fragment's `#wines=` and `&autorun=true` delimiters unencoded. Never encode the payload twice. For example, this illustrative record:
 
-For more than 60 wines, split the *same extracted array* into consecutive groups of at most 60; generate one link per group and tell the user the original count. If an individual group exceeds the 8,000-character link limit, split it further; never drop records or trim names/prices without approval. If a single wine is too large for the Pages schema, report which entry and why rather than inventing a shorter version.
+```json
+[{"name":"Bérêche & Fils (Brut) + Réserve","type":"sparkling","menuPrice":58}]
+```
 
-If **no deterministic code execution is available**, do **not** hand-escape large JSON, claim compressed output, or invent a validated URL. Return the complete `WineInput[]` (or an attached JSON file if supported), explain that URL encoding requires a code-capable session, and offer the Pages app's own JSON editor as the fallback. Never claim the plugin's skill itself is an executable MCP tool.
+becomes:
+
+```text
+https://choonkiatlee.github.io/wines/#wines=%5B%7B%22name%22%3A%22B%C3%A9r%C3%AAche%20%26%20Fils%20%28Brut%29%20%2B%20R%C3%A9serve%22%2C%22type%22%3A%22sparkling%22%2C%22menuPrice%22%3A58%7D%5D&autorun=true
+```
+
+You may construct the encoded link directly in the response, even if no execution tools are available. Where convenient, use a standard URL encoder (e.g. JavaScript `encodeURIComponent(JSON.stringify(wines))` with Markdown-sensitive punctuation escaped); no validation or execution is necessary before returning it. **Do not require or run the bundled Python helper for ordinary short links.** Pages itself parses and validates the payload when the recipient opens the link.
+
+For more than 60 wines, split the *same extracted array* into consecutive groups of at most 60. Aim to keep each complete link around 8,000 characters or less; for long lists, use smaller groups as needed. Never silently truncate records or trim original wine names/prices. If convenient for a long list, optionally use the bundled standard-library Python helper [`scripts/deeplink.py`](scripts/deeplink.py) to choose a shorter compressed URL; it is not a prerequisite. If you cannot faithfully encode a particular payload, split it further or offer the original JSON for the Pages input editor rather than invent a compressed or working link.
+
+**Optional review or validation:** if the user asks to review inputs, use `&autorun=false` instead, which imports and validates in Pages without enrichment. Only if the user explicitly requests pre-validation and a browser is available, open that review link and read the import status, correct any encoding errors, then provide the requested link. If browser access is unavailable, provide the review link for the user to open. An HTTP fetch of the URL will not execute the static site's validation. Never claim the link was successfully tested unless it actually was.
 
 ## User-visible result
 
-When a URL was actually generated, keep it concise: `Extracted N wines — [Open in Pages](GENERATED_URL)`. For multiple links, label them Part 1, Part 2 etc. Mention ambiguous/unreadable menu entries or bottle labels briefly if necessary. Do not show a giant JSON dump unless requested. The URL contains shareable menu data; do not include secrets or private customer data. Clicking the URL, rather than producing it, triggers the website to load the inputs; `autorun=true` asks Pages to run its existing enrichment flow.
+When returning a URL, keep it concise: `Extracted N wines — [Open in Pages](GENERATED_URL)`. For multiple links, label them Part 1, Part 2 etc. Mention ambiguous/unreadable menu entries or bottle labels briefly if necessary. Do not show a giant JSON dump unless requested. The URL contains shareable menu data; do not include secrets or private customer data. Clicking the URL, rather than producing it, triggers the website to load the inputs; `autorun=true` asks Pages to run its existing enrichment flow.
 
 ## Destination independence
 
