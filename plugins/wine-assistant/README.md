@@ -1,6 +1,6 @@
 # Wine Assistant — ChatGPT plugin
 
-A skills-only plugin that reads restaurant wine menus **and single/multiple bottle labels** using ChatGPT's native understanding, creates canonical `WineInput[]` with optional numeric top-level `menuPrice`, and produces a validated deep link to the existing [Wine Pages playground](https://choonkiatlee.github.io/wines/).
+A skills-only plugin that reads restaurant wine menus **and single/multiple bottle labels** using ChatGPT's native understanding, creates canonical `WineInput[]` with optional numeric top-level `menuPrice`, and produces a shareable deep link to the existing [Wine Pages playground](https://choonkiatlee.github.io/wines/).
 
 ## Installation
 
@@ -18,32 +18,32 @@ See [GitHub marketplace import and sync](https://help.openai.com/en/articles/200
 
 1. Download [wine-assistant.zip](https://github.com/choonkiatlee/wines/releases/latest/download/wine-assistant.zip). On ChatGPT web, open **Plugins → Add ZIP file** (if available) and upload the ZIP. Start a chat and select **Wine Assistant**. On mobile, use the same account and plugin picker if available.
 2. Add one or more wine-menu photos, bottle-label or shelf-display photos, a PDF, or menu text. Ask: **"Use Wine Assistant to extract the wines and prices, and give me an Open in Pages link."**
-3. The skill uses native model extraction and passes a canonical JSON array to the bundled Python encoder **when code execution is available**. Open the resulting link to prepopulate the current GitHub Pages wine comparer and start enrichment (`autorun=true`).
+3. The skill uses native model extraction and directly creates a URL-encoded JSON link. Python and plugin-side validation are not prerequisites; Pages validates on import. Open the resulting link to prepopulate the current GitHub Pages wine comparer and start enrichment (`autorun=true`).
 4. Ask **"Extract only"** to receive the reusable JSON data without a link, or **"Link without autorun"** to prefill the editor for manual review.
 
-**Runtime limitation:** a skills-only plugin contains instructions and source files, not an automatically callable MCP tool. Script execution and attachment access depend on ordinary Chat mode capabilities and account permissions. If deterministic execution is unavailable, the skill must return JSON and say so; it must not invent links. A future MCP tool or connected encoder endpoint would resolve this without changing extraction. Creation of the private plugin does not itself verify mobile/runtime execution.
+**Runtime notes:** ordinary short links can be generated without code execution. The optional Python encoder helps compress long menus; if unavailable, split into smaller plain links. A skills-only plugin is not an MCP tool. For optional review/pre-validation, a link with `autorun=false` imports without enrichment; an actual browser is needed to inspect the validation result.
 
 ## Architecture
 
 ```text
 photos / PDF / pasted menu
     -> one native extraction stage -> WineInput[]
-                                  -> V1 DeeplinkDestination (bundled Python encoder)
+                                  -> V1 DeeplinkDestination (plain URL; optional compression)
                                   -> future ApiDestination (MCP enrichWines)
 ```
 
 The schema is defined once in `skills/wine-menu/references/input-contract.md`, copied from `choonkiatlee/wines/src/enrichment.ts`; the skill links to it. The output mechanism contains no menu extraction prompts. There is **no deployed MCP server**, API, database, Cloudflare Worker, frontend or Vivino client in the plugin.
 
-## Encoder CLI
+## Optional encoder CLI
 
-The Python helper needs Python 3.10+ and only the standard library:
+The default workflow needs no Python. For larger lists the optional Python helper needs Python 3.10+ and only the standard library:
 
 ```bash
 python3 skills/wine-menu/scripts/deeplink.py < wines.json
 python3 skills/wine-menu/scripts/deeplink.py --input wines.json --no-autorun
 ```
 
-Output is a single JSON object with `url`, `compressed`, and `count`, or a clear nonzero error. The URL format mirrors issue #20: plain `#wines=<JSON>&autorun=true` or gzip/base64url `#z=<...>&autorun=true`. It selects the shortest within the Pages 8k sharing budget, and validates schema/size/count limits. No sorting/filtering arguments.
+Output is a single JSON object with `url`, `compressed`, and `count`, or a clear nonzero error. The URL format mirrors issue #20: plain `#wines=<percent-encoded JSON>&autorun=true` or gzip/base64url `#z=<...>&autorun=true`. If used, it selects the shortest within the Pages 8k sharing budget and performs its own input checks. This helper is optional; the website handles validation for all links. No sorting/filtering arguments.
 
 ## Testing
 

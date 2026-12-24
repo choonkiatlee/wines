@@ -5,6 +5,7 @@ Python unit test can read pixels. These tests verify the packaged skill and
 expected outputs can use the existing encoder with no schema changes.
 """
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -28,6 +29,16 @@ class BottleLabelSupportTests(unittest.TestCase):
         self.assertIn('references/bottle-labels.md', skill)
         self.assertIn('WineInput[]', skill)
         self.assertIn('top-level numeric `menuPrice`', skill)
+
+    def test_direct_link_documentation_round_trips_without_encoder(self):
+        skill = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('No code execution, Python script, browser visit, network call, or separate validation step is required', skill)
+        self.assertIn('Do not require or run the bundled Python helper for ordinary short links', skill)
+        self.assertIn('&autorun=false', skill)
+        example = re.search(r'https://choonkiatlee\.github\.io/wines/#wines=%[^\s]+', skill).group(0)
+        expected = [{"name":"Bérêche & Fils (Brut) + Réserve","type":"sparkling","menuPrice":58}]
+        self.assertEqual(decode_link(example), {'wines': expected, 'autorun': True})
+        self.assertEqual(decode_link(example.replace('&autorun=true', '&autorun=false')), {'wines': expected, 'autorun': False})
 
     def test_skill_launch_prompt_invites_bottle_photos(self):
         meta = (ROOT / 'agents/openai.yaml').read_text(encoding='utf-8').lower()

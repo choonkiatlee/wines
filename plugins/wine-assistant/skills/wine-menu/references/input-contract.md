@@ -28,7 +28,7 @@ type WineInput = {
 - No Vivino candidate matching, URL encoding, sorting by rating, API calling or output-specific fields in extraction.
 - Do not silently drop unreadable rows; flag uncertain/partially legible entries briefly in prose, while retaining only reliably read records.
 - Wine count must equal the array length, not count a heading as a wine.
-- V1 Pages limits: 1–60 entries, max 24 KB compact serialized JSON, names max 220 UTF-16 units, max 8 metadata fields per wine, max 220 UTF-16 units per string metadata value. The encoder additionally caps the share URL at 8,000 characters.
+- V1 Pages limits: 1–60 entries, max 24 KB compact serialized JSON, names max 220 UTF-16 units, max 8 metadata fields per wine, max 220 UTF-16 units per string metadata value. Aim for no more than 8,000 characters per share link; the optional compression helper enforces that budget. Pages performs the actual input validation.
 
 ## Example canonical records (illustrative, not inferred from user's photos)
 
@@ -42,9 +42,9 @@ type WineInput = {
 
 ## Destination boundary
 
-`WineInput[]` is a complete, validated piece of data independent of its destination. Conceptually:
+`WineInput[]` is a complete piece of extracted data independent of its destination. Conceptually:
 
-- V1 `DeeplinkDestination.handle(wines)` -> URL; the Python `scripts/deeplink.py` consumes a JSON serialization of these records, with no extraction.
+- V1 `DeeplinkDestination.handle(wines)` -> plain URL-encoded JSON fragment; Pages validates on import. The optional Python `scripts/deeplink.py` can compress long lists without re-extraction.
 - Future `ApiDestination.handle(wines)` -> results; send the **same records** to `enrichWines(wines)` or a compatible MCP tool, without re-extraction. Preserve the top-level `menuPrice` by original array index through candidate selection, sorting and display. Display up to three candidates, rating scope, description, URL and menuPrice; do not assume the top candidate is verified.
 
 Adding the future destination must not change this contract or duplicate the extraction prompts.

@@ -12,8 +12,8 @@
     ]
   },
   "name": "wine-assistant",
-  "version": "0.1.2",
-  "description": "Restaurant wine-menu and bottle-label extraction with validated GitHub Pages enrichment deeplinks.",
+  "version": "0.2.0",
+  "description": "Restaurant wine-menu and bottle-label extraction with direct GitHub Pages enrichment deeplinks.",
   "author": {
     "name": "Lauren"
   },
