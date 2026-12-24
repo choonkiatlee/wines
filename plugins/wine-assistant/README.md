@@ -2,7 +2,19 @@
 
 A skills-only plugin that reads restaurant wine menus **and single/multiple bottle labels** using ChatGPT's native understanding, creates canonical `WineInput[]` with optional numeric top-level `menuPrice`, and produces a validated deep link to the existing [Wine Pages playground](https://choonkiatlee.github.io/wines/).
 
-## Use in ChatGPT
+## Installation
+
+### GitHub marketplace (supported clients / managed workspaces)
+
+Add the repository `https://github.com/choonkiatlee/wines` as a plugin marketplace.
+
+- **Codex / desktop:** run `codex plugin marketplace add choonkiatlee/wines`, then select **Wine Tools** in the Plugins Directory and install **Wine Assistant**.
+- **Managed ChatGPT workspace:** an admin can open **Admin Console → Plugins → Add → Import marketplace**, enter the repository URL, leave Path empty, and use the default branch (`master`). Authorize GitHub access and configure plugin availability. Workspace marketplaces sync daily or on demand.
+- **Personal ChatGPT web:** marketplace import may not be available; use the ZIP instructions below instead.
+
+See [GitHub marketplace import and sync](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github) for availability and setup. The [catalog](../../.agents/plugins/marketplace.json) points directly at this directory.
+
+### ZIP (personal ChatGPT web fallback)
 
 1. Download [wine-assistant.zip](https://github.com/choonkiatlee/wines/releases/latest/download/wine-assistant.zip). On ChatGPT web, open **Plugins → Add ZIP file** (if available) and upload the ZIP. Start a chat and select **Wine Assistant**. On mobile, use the same account and plugin picker if available.
 2. Add one or more wine-menu photos, bottle-label or shelf-display photos, a PDF, or menu text. Ask: **"Use Wine Assistant to extract the wines and prices, and give me an Open in Pages link."**
@@ -63,8 +75,7 @@ The repository retains a conservative expected 3-wine JSON fixture; the original
 
 ## Release and update
 
-This directory is the canonical source of the distributable plugin. The installed
-personal copy is not automatically updated by GitHub.
+This directory is the canonical source of the distributable plugin. A manually imported ZIP copy is not automatically updated by GitHub. Managed marketplace installations sync from the source directory independently of ZIP releases.
 
 The [release workflow](../../.github/workflows/wine-assistant-release.yml) validates
 the plugin and creates a GitHub release upon changes to this directory or the
@@ -72,9 +83,7 @@ workflow on `master`. It can also be dispatched manually from `master`.
 Pull requests run the same tests and package check but do not publish.
 The build derives the released patch number from the manifest's base patch
 plus the workflow run number; the two manifests in the ZIP share that version.
-Run numbers may have gaps. The source manifest version is a baseline, not the
-latest released version; preserve it unless deliberately starting a new version
-series. Each release has the stable asset name `wine-assistant.zip`.
+Run numbers may have gaps. The source manifest version is the baseline used for the ZIP and the version advertised by the direct marketplace source. Keep both source manifests in sync; advance their version when making substantive plugin changes. Each release has the stable asset name `wine-assistant.zip`.
 
 To update, download the latest ZIP and use the plugin update/import option in
 ChatGPT web where available. An imported copy does not receive automatic updates.
