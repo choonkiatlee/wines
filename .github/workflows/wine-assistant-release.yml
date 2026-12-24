@@ -1,0 +1,72 @@
+name: Wine Assistant plugin release
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/wine-assistant/**'
+      - '.github/workflows/wine-assistant-release.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'plugins/wine-assistant/**'
+      - '.github/workflows/wine-assistant-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wine-assistant-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test plugin
+        run: python3 -m unittest discover -s plugins/wine-assistant/skills/wine-menu/tests -v
+      - name: Build release ZIP
+        id: build
+        run: |
+          version=$(python3 plugins/wine-assistant/build.py --run-number "$GITHUB_RUN_NUMBER" --output dist/wine-assistant.zip)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wine-assistant-plugin
+          path: dist/wine-assistant.zip
+          if-no-files-found: error
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+
+  publish:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wine-assistant-plugin
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          tag="wine-assistant-v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          gh release create "$tag" wine-assistant.zip \
+            --target "$GITHUB_SHA" --title "Wine Assistant v$VERSION" \
+            --notes "Download wine-assistant.zip and use Plugins → Add ZIP file on ChatGPT web. Imported copies do not update automatically." \
+            --latest

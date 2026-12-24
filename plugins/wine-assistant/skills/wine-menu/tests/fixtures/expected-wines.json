@@ -1,0 +1,12 @@
+[
+  {"name": "G.D. Vajra Barbera d'Alba", "year": 2022, "type": "red", "menuPrice": 58},
+  {"name": "Château d'Yquem Sauternes", "year": 2015, "type": "dessert", "menuPrice": 39, "metadata": {"serving": "glass"}},
+  {"name": "François Chidaine Les Choisilles", "type": "white", "menuPrice": 18.5, "metadata": {"serving": "125ml"}},
+  {"name": "Bérêche et Fils Réserve Brut", "type": "sparkling", "menuPrice": 98},
+  {"name": "Kelley Fox Mirabai", "year": 2021, "type": "red"},
+  {"name": "Rosé de Saignée", "type": "rose", "menuPrice": 23},
+  {"name": "Amontillado La Bota", "type": "fortified", "menuPrice": 11, "metadata": {"serving": "75ml"}},
+  {"name": "Weingut Ökonomierat Rebholz", "year": 2020, "type": "white", "menuPrice": 65},
+  {"name": "Domaine de la Romanée-Conti Échezeaux", "year": 2018, "type": "red", "menuPrice": 2750},
+  {"name": "Opus One", "year": 2021, "type": "red", "menuPrice": 420}
+]
