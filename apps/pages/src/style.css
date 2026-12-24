@@ -286,3 +286,9 @@ footer { margin-top: 44px; color: #989187; font-size: .78rem; line-height: 1.6; 
 .derived-notes { color: #55443d; font-size: .93rem; line-height: 1.65; white-space: pre-line;
   margin: 8px 0 0; padding-left: 13px; border-left: 2px solid #bc9a90; }
 .full-description-heading { margin-top: 23px; }
+
+.plugin-install { margin-top: 16px; color: var(--subtle); font-size: .9rem; line-height: 1.55; }
+.plugin-install summary { cursor: pointer; color: var(--red); font-weight: 650; width: fit-content; }
+.plugin-install ol { padding-left: 1.4rem; margin: 9px 0; }
+.plugin-install p { margin: 8px 0 0; }
+.plugin-install a { color: var(--red-dark); text-underline-offset: 2px; }

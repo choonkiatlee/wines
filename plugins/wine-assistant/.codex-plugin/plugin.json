@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "displayName": "Wine Assistant",
+    "shortDescription": "Wine lists and bottle labels",
+    "longDescription": "Extract wines, vintages, types and numeric shelf or menu prices from restaurant menus, single wine bottles, multi-bottle photos, PDFs or text, then generate an autorun Pages link. Extraction stays independent of the destination.",
+    "developerName": "Lauren",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Read my attached restaurant wine menu and open the wines in Pages.",
+      "Extract the wines and numeric menu prices from these photos, then create an autorun link."
+    ]
+  },
+  "name": "wine-assistant",
+  "version": "0.1.2",
+  "description": "Restaurant wine-menu and bottle-label extraction with validated GitHub Pages enrichment deeplinks.",
+  "author": {
+    "name": "Lauren"
+  },
+  "keywords": [],
+  "repository": "https://github.com/choonkiatlee/wines",
+  "skills": "./skills"
+}

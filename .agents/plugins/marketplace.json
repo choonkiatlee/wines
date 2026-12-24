@@ -1,0 +1,20 @@
+{
+  "name": "wines",
+  "interface": {
+    "displayName": "Wine Tools"
+  },
+  "plugins": [
+    {
+      "name": "wine-assistant",
+      "source": {
+        "source": "local",
+        "path": "./plugins/wine-assistant"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

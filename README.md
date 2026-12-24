@@ -2,6 +2,15 @@
 
 Wine lookup for the restaurant wine-list assistant ([planning issue #1](https://github.com/choonkiatlee/wines/issues/1)). **Use `VivinoAlgoliaClient` as the primary data source.** Its search, vintage resolution and profiles use Vivino's own Algolia index exclusively; no website API calls are needed.
 
+## Wine Assistant for ChatGPT
+
+Use the [Wine Assistant plugin](plugins/wine-assistant/) to extract menu or bottle-label photos into a shareable wine comparison link.
+
+- **Marketplace:** add `https://github.com/choonkiatlee/wines` in supported clients (Codex: `codex plugin marketplace add choonkiatlee/wines`), then install **Wine Assistant** from **Wine Tools**. Managed ChatGPT workspace admins can import the repository and receive daily syncs; see the [marketplace setup guide](plugins/wine-assistant/README.md#github-marketplace-supported-clients--managed-workspaces).
+- **ZIP fallback:** [Download the latest plugin ZIP](https://github.com/choonkiatlee/wines/releases/latest/download/wine-assistant.zip) and import it via **Plugins → Add ZIP file** in ChatGPT web when available.
+- [Open the wine comparison page](https://choonkiatlee.github.io/wines/).
+- [Release notes](https://github.com/choonkiatlee/wines/releases/latest). New versions are published automatically when plugin source changes land on master; ZIP-imported copies must be updated manually.
+
 ## Primary client
 
 ```ts

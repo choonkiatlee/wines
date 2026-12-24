@@ -1,0 +1,6 @@
+interface:
+  display_name: Wine Bottles and Menus
+  short_description: Identify wines from bottles or menus
+  default_prompt: Read these bottle-label or wine-menu photos, identify the wines and any clear prices, then create an autorun Pages link.
+policy:
+  allow_implicit_invocation: true
